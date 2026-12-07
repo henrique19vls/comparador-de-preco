@@ -52,3 +52,52 @@ def converter_preco(texto) -> float | None:
         return float(s)
     except ValueError:
         return None
+
+
+# ------------------------------------------------------------- anúncios repetidos
+_APELIDOS_LOJA = {"magalu": "magazine luiza", "amazon com br": "amazon", "submarino": "americanas",
+                  "shoptime": "americanas", "americanas com": "americanas", "kabum com br": "kabum"}
+_PALAVRAS_NEUTRAS = {"console", "sony", "de", "da", "do", "com", "e", "o", "a", "the", "versao", "edicao", "edition"}
+
+
+def normalizar_loja(nome: str) -> str:
+    n = normalizar(nome).strip()
+    return _APELIDOS_LOJA.get(n, n)
+
+
+def _tokens(titulo: str) -> set[str]:
+    t = normalizar(titulo).replace("playstation 5", "ps5").replace("playstation5", "ps5")
+    return set(t.split()) - _PALAVRAS_NEUTRAS
+
+
+def titulos_parecidos(t1: str, t2: str) -> bool:
+    """Títulos 'muito parecidos': quase todas as palavras do mais curto estão no mais longo."""
+    a, b = _tokens(t1), _tokens(t2)
+    if not a or not b:
+        return False
+    menor, maior = sorted((a, b), key=len)
+    return len(menor & maior) / len(menor) >= config.SEMELHANCA_TITULO
+
+
+def mesmo_anuncio(a, b) -> bool:
+    """Mesma loja de origem e mesmo produto (mesmo ID, ou título muito parecido + mesmo preço)."""
+    if normalizar_loja(a.origem) != normalizar_loja(b.origem):
+        return False
+    if a.loja == b.loja and a.id == b.id:
+        return True
+    return abs(a.preco - b.preco) <= config.TOLERANCIA_PRECO and titulos_parecidos(a.titulo, b.titulo)
+
+
+def deduplicar(anuncios: list) -> tuple[list, list]:
+    """Mantém um anúncio por produto, preferindo o link direto da loja ao do comparador.
+
+    Retorna (únicos, [(descartado, mantido), ...])."""
+    ordenados = sorted(anuncios, key=lambda a: (a.comparador, a.preco))
+    unicos, descartados = [], []
+    for a in ordenados:
+        igual = next((u for u in unicos if mesmo_anuncio(a, u)), None)
+        if igual is None:
+            unicos.append(a)
+        else:
+            descartados.append((a, igual))
+    return unicos, descartados

@@ -1,8 +1,10 @@
 """Peças comuns às lojas: modelo de anúncio, HTTP educado e Playwright sob demanda."""
+import html
 import json
 import logging
 import time
 from dataclasses import dataclass
+from typing import Optional
 
 import requests
 from bs4 import BeautifulSoup
@@ -23,6 +25,14 @@ class Anuncio:
     preco: float
     link: str
     id: str  # identificador estável dentro da loja (sku, asin, url)
+    origem: str = ""  # loja onde a oferta está de fato (difere de `loja` em comparadores como o Zoom)
+    comparador: bool = False  # link aponta para o comparador, não para a loja
+    vendedor: Optional[str] = None  # nome do vendedor, nos marketplaces
+    terceiro: Optional[bool] = None  # True = vendedor parceiro; False = a própria loja; None = não informado
+
+    def __post_init__(self):
+        self.origem = self.origem or self.loja
+        self.titulo = html.unescape(html.unescape(self.titulo)).strip()  # algumas lojas escapam duas vezes ("&amp;amp;")
 
     @property
     def chave(self) -> str:
@@ -48,7 +58,10 @@ def pausar():
 
 def get(url, **kwargs) -> requests.Response:
     pausar()
-    return _sessao.get(url, timeout=config.TIMEOUT, **kwargs)
+    r = _sessao.get(url, timeout=config.TIMEOUT, **kwargs)
+    if "charset" not in r.headers.get("content-type", ""):
+        r.encoding = "utf-8"  # sem charset o requests assume latin-1 e estraga os acentos
+    return r
 
 
 def parece_bloqueio(status: int, html: str, url_final: str = "") -> bool:
@@ -68,8 +81,12 @@ _pw = None
 _navegador = None
 
 
-def html_com_navegador(url: str, esperar_seletor: str | None = None) -> str:
-    """Abre a página num Chromium headless e devolve o HTML renderizado."""
+def html_com_navegador(url: str, esperar_seletor: str | None = None, capturar_json: str | None = None):
+    """Abre a página num Chromium headless e devolve o HTML renderizado.
+
+    Com `capturar_json`, devolve (html, respostas): os JSON que a própria página
+    carregou de URLs contendo esse trecho (ex.: a busca GraphQL das lojas VTEX).
+    """
     global _pw, _navegador
     from playwright.sync_api import sync_playwright, TimeoutError as PwTimeout
 
@@ -79,8 +96,11 @@ def html_com_navegador(url: str, esperar_seletor: str | None = None) -> str:
     pausar()
     ctx = _navegador.new_context(locale="pt-BR", user_agent=config.USER_AGENT,
                                  viewport={"width": 1366, "height": 900})
+    capturadas = []
     try:
         pagina = ctx.new_page()
+        if capturar_json:
+            pagina.on("response", lambda r: capturadas.append(r) if capturar_json in r.url else None)
         resp = pagina.goto(url, wait_until="domcontentloaded", timeout=config.TIMEOUT * 2000)
         if esperar_seletor:
             try:
@@ -92,7 +112,15 @@ def html_com_navegador(url: str, esperar_seletor: str | None = None) -> str:
         html = pagina.content()
         if parece_bloqueio(resp.status if resp else 0, html, pagina.url):
             raise LojaBloqueada(f"bloqueado no navegador (HTTP {resp.status if resp else '?'}, {pagina.url[:80]})")
-        return html
+        if capturar_json is None:
+            return html
+        respostas = []
+        for r in capturadas:
+            try:
+                respostas.append(r.json())
+            except Exception:
+                continue
+        return html, respostas
     finally:
         ctx.close()
 
@@ -115,6 +143,17 @@ def obter_html(url: str, seletor: str, esperar_seletor: str | None = None) -> st
     except requests.RequestException as e:
         log.info("  requests falhou (%s), tentando Playwright", e)
     return html_com_navegador(url, esperar_seletor or seletor)
+
+
+def texto_da_pagina(url: str) -> str:
+    """Texto visível de uma página de produto (requests; Playwright se bloquear)."""
+    try:
+        r = get(url)
+        if not parece_bloqueio(r.status_code, r.text, r.url):
+            return BeautifulSoup(r.text, "html.parser").get_text("\n", strip=True)
+    except requests.RequestException:
+        pass
+    return BeautifulSoup(html_com_navegador(url), "html.parser").get_text("\n", strip=True)
 
 
 def produtos_jsonld(html: str) -> list[dict]:

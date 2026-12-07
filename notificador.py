@@ -27,9 +27,28 @@ def formatar_preco(valor: float) -> str:
     return "R$ " + f"{valor:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
 
+def descrever_loja(anuncio) -> str:
+    if anuncio.comparador and anuncio.origem != anuncio.loja:
+        return f"{anuncio.origem} (via {anuncio.loja})"
+    return anuncio.loja
+
+
+def descrever_vendedor(anuncio) -> str | None:
+    if anuncio.terceiro is None:
+        return "não informado pelo comparador" if anuncio.comparador else None
+    if anuncio.terceiro:
+        return f"terceiro ({anuncio.vendedor})" if anuncio.vendedor else "terceiro"
+    return "a própria loja"
+
+
 def avisar_oferta(anuncio):
+    linhas = [f"Loja: {descrever_loja(anuncio)}"]
+    vendedor = descrever_vendedor(anuncio)
+    if vendedor:
+        linhas.append(f"Vendedor: {vendedor}")
+    linhas += [anuncio.titulo, f"Preço: {formatar_preco(anuncio.preco)}", anuncio.link]
     enviar(
-        f"PS5 Slim por {formatar_preco(anuncio.preco)} na {anuncio.loja}",
-        f"Loja: {anuncio.loja}\n{anuncio.titulo}\nPreço: {formatar_preco(anuncio.preco)}\n{anuncio.link}",
+        f"PS5 por {formatar_preco(anuncio.preco)} na {anuncio.origem}",
+        "\n".join(linhas),
         link=anuncio.link, prioridade=5, tags=["video_game", "moneybag"],
     )

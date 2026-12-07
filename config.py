@@ -21,16 +21,22 @@ PALAVRAS_EXCLUIDAS = [
     "capa", "suporte", "tampa", "tampas", "skin", "adesivo", "cooler", "ventoinha", "base",
     "carregador", "fonte", "cabo", "drive", "unidade de disco", "hd externo", "ssd",
     "headset", "fone", "volante", "portal", "psvr", "gift card", "cartao",
+    "oculos", "realidade virtual", "vr", "vr2",
     "para ps5", "para playstation", "para console", "compativel",
 ]
 
-# PS5 antigo (modelos CFI-10xx a CFI-12xx), em expressão regular sobre o título normalizado
-REGEX_EXCLUIDOS = [r" cfi ?1[0-2]\d\d"]
+# Expressões regulares sobre o título normalizado: PS5 antigo (modelos CFI-10xx a CFI-12xx)
+# e "open box" (inclusive grafias como "Open Boxx")
+REGEX_EXCLUIDOS = [r" cfi ?1[0-2]\d\d", r" open ?box"]
 
 # Palavras que indicam acessório/jogo avulso. São excluídas, EXCETO quando o título
 # parece ser do console: contém "console" ou a capacidade (ex.: "PS5 825GB + DualSense").
 SINAIS_DE_CONSOLE = ["console", "825gb", "825 gb", "1tb", "1 tb"]
 PALAVRAS_EXCLUIDAS_SEM_CONSOLE = ["controle", "controles", "dualsense", "jogo", "jogos", "game", "games"]
+
+# Anúncios repetidos: mesma loja de origem + (mesmo ID, ou título parecido + mesmo preço)
+SEMELHANCA_TITULO = 0.8  # fração das palavras do título mais curto presentes no outro
+TOLERANCIA_PRECO = 1.00  # R$; diferença máxima para considerar "mesmo preço"
 
 # Educação com as lojas
 PAUSA_ENTRE_REQUISICOES = 3.0  # segundos
