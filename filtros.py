@@ -17,8 +17,9 @@ def _contem(titulo_norm: str, termo: str) -> bool:
 
 def titulo_valido(titulo: str) -> bool:
     t = normalizar(titulo)
-    t = t.replace("playstation5", "playstation 5")
-    if not any(_contem(t, p) for p in config.PALAVRAS_CONSOLE):
+    for de, para in config.SINONIMOS.items():
+        t = t.replace(f" {de} ", f" {para} ")
+    if not any(_contem(t, p) for p in config.PALAVRAS_PRODUTO):
         return False
     if not all(_contem(t, p) for p in config.PALAVRAS_OBRIGATORIAS):
         return False
@@ -26,7 +27,7 @@ def titulo_valido(titulo: str) -> bool:
         return False
     if any(re.search(r, t) for r in config.REGEX_EXCLUIDOS):
         return False
-    if not any(_contem(t, p) for p in config.SINAIS_DE_CONSOLE) and any(_contem(t, p) for p in config.PALAVRAS_EXCLUIDAS_SEM_CONSOLE):
+    if not any(_contem(t, p) for p in config.SINAIS_DO_PRODUTO) and any(_contem(t, p) for p in config.PALAVRAS_EXCLUIDAS_SEM_SINAL):
         return False
     return True
 
@@ -66,7 +67,9 @@ def normalizar_loja(nome: str) -> str:
 
 
 def _tokens(titulo: str) -> set[str]:
-    t = normalizar(titulo).replace("playstation 5", "ps5").replace("playstation5", "ps5")
+    t = normalizar(titulo)
+    for de, para in config.SINONIMOS.items():
+        t = t.replace(f" {de} ", f" {para} ")
     return set(t.split()) - _PALAVRAS_NEUTRAS
 
 

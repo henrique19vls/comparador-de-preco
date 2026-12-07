@@ -3,16 +3,18 @@ import json
 
 from bs4 import BeautifulSoup
 
+import config
+
 from filtros import converter_preco
 from lojas.base import Anuncio, obter_html, produtos_jsonld
 
 NOME = "Magazine Luiza"
-URL = "https://www.magazineluiza.com.br/busca/playstation+5+slim/"
+URL = "https://www.magazineluiza.com.br/busca/{}/"
 SELETOR = '[data-testid="product-card-container"], script#__NEXT_DATA__'
 
 
 def buscar() -> list[Anuncio]:
-    html = obter_html(URL, SELETOR)
+    html = obter_html(URL.format(config.BUSCAS[0].replace(" ", "+")), SELETOR)
     sopa = BeautifulSoup(html, "html.parser")
     anuncios = []
     dados = sopa.select_one("script#__NEXT_DATA__")

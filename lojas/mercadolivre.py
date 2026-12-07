@@ -1,16 +1,19 @@
 """Mercado Livre: a API pública de busca exige token desde 2025; usa a listagem HTML (só novos)."""
 from bs4 import BeautifulSoup
 
+import config
+
 from filtros import converter_preco
 from lojas.base import Anuncio, obter_html, produtos_jsonld
 
 NOME = "Mercado Livre"
-URL = "https://lista.mercadolivre.com.br/playstation-5-slim_ITEM*CONDITION_2230284_NoIndex_True"
+# _ITEM*CONDITION_2230284 = só produtos novos
+URL = "https://lista.mercadolivre.com.br/{}_ITEM*CONDITION_2230284_NoIndex_True"
 SELETOR = "li.ui-search-layout__item, div.poly-card"
 
 
 def buscar() -> list[Anuncio]:
-    html = obter_html(URL, SELETOR)
+    html = obter_html(URL.format(config.BUSCAS[0].replace(" ", "-")), SELETOR)
     anuncios = []
     for card in BeautifulSoup(html, "html.parser").select(SELETOR):
         link = card.select_one("a.poly-component__title, h2 a, a.ui-search-link")

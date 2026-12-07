@@ -48,7 +48,7 @@ def avisar_oferta(anuncio):
         linhas.append(f"Vendedor: {vendedor}")
     linhas += [anuncio.titulo, f"Preço: {formatar_preco(anuncio.preco)}", anuncio.link]
     enviar(
-        f"PS5 por {formatar_preco(anuncio.preco)} na {anuncio.origem}",
+        f"{config.PRODUTO} por {formatar_preco(anuncio.preco)} na {anuncio.origem}",
         "\n".join(linhas),
         link=anuncio.link, prioridade=5, tags=["video_game", "moneybag"],
     )

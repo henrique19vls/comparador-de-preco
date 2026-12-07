@@ -1,4 +1,4 @@
-"""Monitor de preço do PlayStation 5 Slim em lojas brasileiras.
+"""Comparador de preço: monitora um produto (configurado em config.py) em lojas brasileiras.
 
 Uso:
     python main.py           # execução normal (notifica ofertas e atualiza estado.json)
@@ -18,6 +18,19 @@ from lojas.base import LojaBloqueada, fechar_navegador
 
 log = logging.getLogger("monitor")
 MODULOS = {loja.NOME: loja for loja in LOJAS}
+ATIVAS = [loja for loja in LOJAS if loja.NOME not in config.LOJAS_DESATIVADAS]
+
+
+def carregar_env(caminho=".env"):
+    """Lê variáveis de um arquivo .env (se existir) sem sobrescrever as já definidas."""
+    if not os.path.exists(caminho):
+        return
+    with open(caminho, encoding="utf-8") as f:
+        for linha in f:
+            linha = linha.strip()
+            if linha and not linha.startswith("#") and "=" in linha:
+                chave, valor = linha.split("=", 1)
+                os.environ.setdefault(chave.strip(), valor.strip().strip('"').strip("'"))
 
 
 def configurar_log():
@@ -31,7 +44,7 @@ def configurar_log():
 def coletar():
     """Consulta cada loja isoladamente e descarta repetidos. Retorna (anúncios válidos, resultado por loja)."""
     validos, resultado = [], {}
-    for loja in LOJAS:
+    for loja in ATIVAS:
         log.info("Consultando %s...", loja.NOME)
         try:
             brutos = loja.buscar()
@@ -45,6 +58,10 @@ def coletar():
             continue
 
         unicos = {a.chave: a for a in brutos}
+        if not unicos:  # uma busca real sempre traz algo: provável bloqueio ou página que mudou
+            log.warning("%s: nenhum anúncio lido", loja.NOME)
+            resultado[loja.NOME] = {"ok": False, "erro": "nenhum anúncio lido (bloqueio não detectado ou a página mudou)"}
+            continue
         bons = [a for a in unicos.values() if titulo_valido(a.titulo) and preco_valido(a.preco)]
         validos += bons
         resultado[loja.NOME] = {"ok": True, "brutos": len(unicos), "antes": len(bons)}
@@ -101,13 +118,14 @@ def escrever_resumo_actions(texto: str):
     caminho = os.environ.get("GITHUB_STEP_SUMMARY")
     if caminho:
         with open(caminho, "a", encoding="utf-8") as f:
-            f.write("## Monitor PS5 Slim\n\n```\n" + texto + "\n```\n")
+            f.write(f"## Monitor {config.PRODUTO}\n\n```\n" + texto + "\n```\n")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--teste", action="store_true", help="roda uma vez, detalha por loja e envia notificação de teste")
     args = parser.parse_args()
+    carregar_env()
     configurar_log()
     try:
         executar(args.teste)
@@ -128,11 +146,11 @@ def executar(teste: bool):
     menor = min(validos, key=lambda a: a.preco, default=None)
 
     if teste:
-        msg = "Monitor do PS5 Slim funcionando.\n" + "\n".join(
+        msg = f"Monitor do {config.PRODUTO} funcionando.\n" + "\n".join(
             f"{n}: {'ok' if r['ok'] else 'falhou'}" for n, r in resultado.items())
         if menor:
             msg += f"\nMenor preço agora: {notificador.formatar_preco(menor.preco)} ({notificador.descrever_loja(menor)})"
-        notificador.enviar("Teste do monitor PS5 Slim", msg, link=menor.link if menor else None,
+        notificador.enviar(f"Teste do monitor {config.PRODUTO}", msg, link=menor.link if menor else None,
                            prioridade=3, tags=["white_check_mark"])
         log.info("Notificação de teste enviada.")
         return

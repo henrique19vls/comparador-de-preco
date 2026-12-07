@@ -103,10 +103,14 @@ def html_com_navegador(url: str, esperar_seletor: str | None = None, capturar_js
             pagina.on("response", lambda r: capturadas.append(r) if capturar_json in r.url else None)
         resp = pagina.goto(url, wait_until="domcontentloaded", timeout=config.TIMEOUT * 2000)
         if esperar_seletor:
-            try:
-                pagina.wait_for_selector(esperar_seletor, timeout=20000)
-            except PwTimeout:
-                pass
+            for tentativa in range(2):  # às vezes a página vem sem produtos; recarrega uma vez
+                try:
+                    pagina.wait_for_selector(esperar_seletor, timeout=20000)
+                    break
+                except PwTimeout:
+                    if tentativa == 0:
+                        pausar()
+                        resp = pagina.reload(wait_until="domcontentloaded", timeout=config.TIMEOUT * 2000) or resp
         else:
             pagina.wait_for_timeout(5000)
         html = pagina.content()

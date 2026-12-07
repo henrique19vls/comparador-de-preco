@@ -4,3 +4,4 @@ __pycache__/
 monitor.log
 .env
 .DS_Store
+.pytest_cache/

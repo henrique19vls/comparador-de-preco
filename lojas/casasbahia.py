@@ -1,16 +1,18 @@
 """Casas Bahia: página de busca (DOM com JSON-LD como reserva)."""
 from bs4 import BeautifulSoup
 
+import config
+
 from filtros import converter_preco
 from lojas.base import Anuncio, obter_html, produtos_jsonld
 
 NOME = "Casas Bahia"
-URL = "https://www.casasbahia.com.br/playstation-5-slim/b"
+URL = "https://www.casasbahia.com.br/{}/b"
 SELETOR = '[data-testid="product-card"], script[type="application/ld+json"]'
 
 
 def buscar() -> list[Anuncio]:
-    html = obter_html(URL, SELETOR)
+    html = obter_html(URL.format(config.BUSCAS[0].replace(" ", "-")), SELETOR)
     anuncios = []
     for card in BeautifulSoup(html, "html.parser").select('[data-testid="product-card"]'):
         link = card.select_one("a[href]")
