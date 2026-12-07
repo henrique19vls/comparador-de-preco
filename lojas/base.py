@@ -1,0 +1,145 @@
+"""Peças comuns às lojas: modelo de anúncio, HTTP educado e Playwright sob demanda."""
+import json
+import logging
+import time
+from dataclasses import dataclass
+
+import requests
+from bs4 import BeautifulSoup
+
+import config
+
+log = logging.getLogger("monitor")
+
+
+class LojaBloqueada(Exception):
+    """A loja recusou o acesso (403, captcha, verificação anti-robô)."""
+
+
+@dataclass
+class Anuncio:
+    loja: str
+    titulo: str
+    preco: float
+    link: str
+    id: str  # identificador estável dentro da loja (sku, asin, url)
+
+    @property
+    def chave(self) -> str:
+        return f"{self.loja}:{self.id}"
+
+
+_sessao = requests.Session()
+_sessao.headers.update({
+    "User-Agent": config.USER_AGENT,
+    "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.5",
+    "Accept": "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8",
+})
+_ultima_requisicao = 0.0
+
+
+def pausar():
+    global _ultima_requisicao
+    espera = config.PAUSA_ENTRE_REQUISICOES - (time.monotonic() - _ultima_requisicao)
+    if espera > 0:
+        time.sleep(espera)
+    _ultima_requisicao = time.monotonic()
+
+
+def get(url, **kwargs) -> requests.Response:
+    pausar()
+    return _sessao.get(url, timeout=config.TIMEOUT, **kwargs)
+
+
+def parece_bloqueio(status: int, html: str, url_final: str = "") -> bool:
+    baixo = html[:200000].lower()
+    return (
+        status in (403, 429, 503)
+        or "captcha" in url_final.lower()
+        or "account-verification" in url_final
+        or "validatecaptcha" in baixo
+        or "não é possível acessar a página" in baixo
+        or "access denied" in baixo
+    )
+
+
+# ---------------------------------------------------------------- Playwright
+_pw = None
+_navegador = None
+
+
+def html_com_navegador(url: str, esperar_seletor: str | None = None) -> str:
+    """Abre a página num Chromium headless e devolve o HTML renderizado."""
+    global _pw, _navegador
+    from playwright.sync_api import sync_playwright, TimeoutError as PwTimeout
+
+    if _navegador is None:
+        _pw = sync_playwright().start()
+        _navegador = _pw.chromium.launch(headless=True)
+    pausar()
+    ctx = _navegador.new_context(locale="pt-BR", user_agent=config.USER_AGENT,
+                                 viewport={"width": 1366, "height": 900})
+    try:
+        pagina = ctx.new_page()
+        resp = pagina.goto(url, wait_until="domcontentloaded", timeout=config.TIMEOUT * 2000)
+        if esperar_seletor:
+            try:
+                pagina.wait_for_selector(esperar_seletor, timeout=20000)
+            except PwTimeout:
+                pass
+        else:
+            pagina.wait_for_timeout(5000)
+        html = pagina.content()
+        if parece_bloqueio(resp.status if resp else 0, html, pagina.url):
+            raise LojaBloqueada(f"bloqueado no navegador (HTTP {resp.status if resp else '?'}, {pagina.url[:80]})")
+        return html
+    finally:
+        ctx.close()
+
+
+def fechar_navegador():
+    global _pw, _navegador
+    if _navegador is not None:
+        _navegador.close()
+        _pw.stop()
+        _navegador = _pw = None
+
+
+def obter_html(url: str, seletor: str, esperar_seletor: str | None = None) -> str:
+    """requests + BeautifulSoup primeiro; se bloquear ou vier sem produtos, usa Playwright."""
+    try:
+        r = get(url)
+        if not parece_bloqueio(r.status_code, r.text, r.url) and BeautifulSoup(r.text, "html.parser").select_one(seletor):
+            return r.text
+        log.info("  requests sem resultado (HTTP %s), tentando Playwright", r.status_code)
+    except requests.RequestException as e:
+        log.info("  requests falhou (%s), tentando Playwright", e)
+    return html_com_navegador(url, esperar_seletor or seletor)
+
+
+def produtos_jsonld(html: str) -> list[dict]:
+    """Extrai produtos de blocos <script type="application/ld+json"> (fallback genérico)."""
+    saida = []
+
+    def visitar(o):
+        if isinstance(o, list):
+            for x in o:
+                visitar(x)
+        elif isinstance(o, dict):
+            if o.get("@type") == "Product":
+                ofertas = o.get("offers") or {}
+                if isinstance(ofertas, list):
+                    ofertas = ofertas[0] if ofertas else {}
+                preco = ofertas.get("price") or ofertas.get("lowPrice")
+                saida.append({"titulo": o.get("name", ""), "preco": preco,
+                              "link": o.get("url") or ofertas.get("url", "")})
+            for v in o.values():
+                if isinstance(v, (list, dict)):
+                    visitar(v)
+
+    for s in BeautifulSoup(html, "html.parser").select('script[type="application/ld+json"]'):
+        try:
+            visitar(json.loads(s.string or ""))
+        except (json.JSONDecodeError, TypeError):
+            continue
+    return saida
