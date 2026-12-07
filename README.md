@@ -1,6 +1,6 @@
 # Comparador de preço — PS5 Slim
 
-Monitora o preço do **PlayStation 5 Slim** (digital ou com leitor, 825 GB ou 1 TB) em lojas brasileiras e
+Monitora o preço do **PlayStation 5 Slim** (digital ou com leitor, 825 GB ou 1 TB; aceita anúncios sem "slim" no título) em lojas brasileiras e
 manda um push no celular pelo [ntfy](https://ntfy.sh) quando algum anúncio válido fica **abaixo de R$ 4.000**.
 Roda sozinho no GitHub Actions a cada hora.
 
@@ -54,4 +54,4 @@ main.py           orquestra; uma loja com erro não derruba as outras
 - Os seletores HTML mudam sem aviso; quando uma loja quebrar, o log e o resumo do Actions mostram qual.
 - Mercado Livre, Magazine Luiza e Casas Bahia bloqueiam acesso automatizado (verificação anti-robô / HTTP 403).
 - Amazon e Havan podem bloquear os IPs do GitHub Actions de vez em quando.
-- O filtro exige "slim" no título: anúncios de PS5 atuais que omitem a palavra são ignorados.
+- Como "slim" não é exigido, um PS5 antigo anunciado sem "fat" nem o código CFI-1xxx no título pode passar.

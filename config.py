@@ -5,26 +5,31 @@ PRECO_MAXIMO = 4000.00  # notifica quando o preço for MENOR que isto
 PRECO_MINIMO = 2000.00  # abaixo disto o anúncio é ignorado (acessório, jogo ou anúncio falso)
 
 # Termos de busca usados nas lojas
-BUSCAS = ["playstation 5 slim", "ps5 slim"]
+BUSCAS = ["playstation 5 slim", "console playstation 5"]
 
 # O título precisa ter PELO MENOS UM destes termos...
 PALAVRAS_CONSOLE = ["ps5", "playstation 5", "playstation5"]
-# ...e TODOS estes
-PALAVRAS_OBRIGATORIAS = ["slim"]
+# ...e TODOS estes (vazio: aceita PS5 com ou sem "slim" no título; hoje só o Slim é vendido novo)
+PALAVRAS_OBRIGATORIAS = []
 
 # Exclusões sempre aplicadas (estado do produto, outras gerações, acessórios)
 PALAVRAS_EXCLUIDAS = [
     "usado", "usada", "seminovo", "semi-novo", "semi novo", "recondicionado", "refurbished",
     "vitrine", "mostruario", "defeito", "retirada de pecas", "peca", "pecas",
     "ps4", "ps3", "ps2", "playstation 4", "playstation 3", "playstation 2", "pro",
+    "fat",
     "capa", "suporte", "tampa", "tampas", "skin", "adesivo", "cooler", "ventoinha", "base",
     "carregador", "fonte", "cabo", "drive", "unidade de disco", "hd externo", "ssd",
     "headset", "fone", "volante", "portal", "psvr", "gift card", "cartao",
     "para ps5", "para playstation", "para console", "compativel",
 ]
 
+# PS5 antigo (modelos CFI-10xx a CFI-12xx), em expressão regular sobre o título normalizado
+REGEX_EXCLUIDOS = [r" cfi ?1[0-2]\d\d"]
+
 # Palavras que indicam acessório/jogo avulso. São excluídas, EXCETO quando o título
-# contém "console" (ex.: "Console PS5 Slim + Controle DualSense" ou "com Jogos").
+# parece ser do console: contém "console" ou a capacidade (ex.: "PS5 825GB + DualSense").
+SINAIS_DE_CONSOLE = ["console", "825gb", "825 gb", "1tb", "1 tb"]
 PALAVRAS_EXCLUIDAS_SEM_CONSOLE = ["controle", "controles", "dualsense", "jogo", "jogos", "game", "games"]
 
 # Educação com as lojas

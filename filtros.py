@@ -24,7 +24,9 @@ def titulo_valido(titulo: str) -> bool:
         return False
     if any(_contem(t, p) for p in config.PALAVRAS_EXCLUIDAS):
         return False
-    if not _contem(t, "console") and any(_contem(t, p) for p in config.PALAVRAS_EXCLUIDAS_SEM_CONSOLE):
+    if any(re.search(r, t) for r in config.REGEX_EXCLUIDOS):
+        return False
+    if not any(_contem(t, p) for p in config.SINAIS_DE_CONSOLE) and any(_contem(t, p) for p in config.PALAVRAS_EXCLUIDAS_SEM_CONSOLE):
         return False
     return True
 
