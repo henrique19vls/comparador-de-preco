@@ -17,6 +17,24 @@
     "titulo": "PS5 Slim Digital 825GB",
     "ultimo_preco_notificado": 2997.0
   },
+  "Amazon:B0HVYBKJLT": {
+    "abaixo_do_limite": true,
+    "link": "https://www.amazon.com.br/dp/B0HVYBKJLT",
+    "loja": "Amazon",
+    "notificado_em": "2026-12-13T19:36:25+00:00",
+    "origem": "Amazon",
+    "titulo": "PS5 SLIM 1TB BRANCO",
+    "ultimo_preco_notificado": 2897.0
+  },
+  "Amazon:B0HVYGJKWG": {
+    "abaixo_do_limite": true,
+    "link": "https://www.amazon.com.br/dp/B0HVYGJKWG",
+    "loja": "Amazon",
+    "notificado_em": "2026-12-13T19:36:22+00:00",
+    "origem": "Amazon",
+    "titulo": "PS5 Slim Digital 825GB Branco",
+    "ultimo_preco_notificado": 2797.0
+  },
   "Zoom:12565392": {
     "abaixo_do_limite": false,
     "link": "https://www.zoom.com.br/console-de-video-game/console-playstation-5-slim-edicao-digital-1tb-bundle-returnal-ratchet-clank",
