@@ -8,6 +8,15 @@
     "titulo": "PS5 Slim 1TB",
     "ultimo_preco_notificado": 3297.0
   },
+  "Amazon:B0HVY8K1LV": {
+    "abaixo_do_limite": true,
+    "link": "https://www.amazon.com.br/dp/B0HVY8K1LV",
+    "loja": "Amazon",
+    "notificado_em": "2026-12-13T16:06:33+00:00",
+    "origem": "Amazon",
+    "titulo": "PS5 Slim Digital 825GB",
+    "ultimo_preco_notificado": 2997.0
+  },
   "Zoom:12565392": {
     "abaixo_do_limite": false,
     "link": "https://www.zoom.com.br/console-de-video-game/console-playstation-5-slim-edicao-digital-1tb-bundle-returnal-ratchet-clank",
