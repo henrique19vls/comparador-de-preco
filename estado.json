@@ -36,7 +36,7 @@
     "ultimo_preco_notificado": 2797.0
   },
   "Amazon:B0HW9DBS6R": {
-    "abaixo_do_limite": true,
+    "abaixo_do_limite": false,
     "link": "https://www.amazon.com.br/dp/B0HW9DBS6R",
     "loja": "Amazon",
     "notificado_em": "2026-12-16T14:06:39+00:00",
@@ -45,7 +45,7 @@
     "ultimo_preco_notificado": 3397.0
   },
   "Amazon:B0HWB653B2": {
-    "abaixo_do_limite": true,
+    "abaixo_do_limite": false,
     "link": "https://www.amazon.com.br/dp/B0HWB653B2",
     "loja": "Amazon",
     "notificado_em": "2026-12-16T14:06:35+00:00",
