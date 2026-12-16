@@ -90,11 +90,11 @@
     "ultimo_preco_notificado": 3087.0
   },
   "Zoom:12565392": {
-    "abaixo_do_limite": false,
+    "abaixo_do_limite": true,
     "link": "https://www.zoom.com.br/console-de-video-game/console-playstation-5-slim-edicao-digital-1tb-bundle-returnal-ratchet-clank",
     "loja": "Zoom",
-    "notificado_em": "2026-12-09T13:06:23+00:00",
-    "origem": "Amazon",
+    "notificado_em": "2026-12-16T19:36:49+00:00",
+    "origem": "Zoom",
     "titulo": "Playstation 5 Slim Edição Digital 1TB Bundle Returnal + Ratchet & Clank",
     "ultimo_preco_notificado": 3999.9
   }
