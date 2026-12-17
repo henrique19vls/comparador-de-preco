@@ -54,10 +54,10 @@
     "ultimo_preco_notificado": 3299.0
   },
   "Amazon:B0HWGQH63Z": {
-    "abaixo_do_limite": false,
+    "abaixo_do_limite": true,
     "link": "https://www.amazon.com.br/dp/B0HWGQH63Z",
     "loja": "Amazon",
-    "notificado_em": "2026-12-17T12:06:39+00:00",
+    "notificado_em": "2026-12-17T16:07:03+00:00",
     "origem": "Amazon",
     "titulo": "PlayStation®5 Slim Digital 825GB",
     "ultimo_preco_notificado": 3799.0
