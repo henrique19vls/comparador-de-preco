@@ -71,11 +71,20 @@
     "titulo": "PS5 SLIM DIGITAL 825G",
     "ultimo_preco_notificado": 2997.0
   },
+  "Amazon:B0HWXYSGG4": {
+    "abaixo_do_limite": true,
+    "link": "https://www.amazon.com.br/dp/B0HWXYSGG4",
+    "loja": "Amazon",
+    "notificado_em": "2026-12-19T12:08:09+00:00",
+    "origem": "Amazon",
+    "titulo": "PS5 SLIM 1T",
+    "ultimo_preco_notificado": 3527.0
+  },
   "Amazon:B0HWY8DCSY": {
     "abaixo_do_limite": true,
     "link": "https://www.amazon.com.br/dp/B0HWY8DCSY",
     "loja": "Amazon",
-    "notificado_em": "2026-12-19T11:58:47+00:00",
+    "notificado_em": "2026-12-19T12:08:07+00:00",
     "origem": "Amazon",
     "titulo": "PS5 SLIM DIGITAL, 825GB",
     "ultimo_preco_notificado": 2997.0
