@@ -81,7 +81,7 @@
     "ultimo_preco_notificado": 3642.0
   },
   "Mercado Livre:https://www.mercadolivre.com.br/consola-sony-playstation-5-slim-digital-1tb-ssd-4k-825gb-blanco/p/MLB2050459341": {
-    "abaixo_do_limite": true,
+    "abaixo_do_limite": false,
     "link": "https://www.mercadolivre.com.br/consola-sony-playstation-5-slim-digital-1tb-ssd-4k-825gb-blanco/p/MLB2050459341",
     "loja": "Mercado Livre",
     "notificado_em": "2026-12-16T17:36:00+00:00",
@@ -102,7 +102,7 @@
     "abaixo_do_limite": true,
     "link": "https://www.mercadolivre.com.br/playstation-5-digital-825-gb-astro-bot-gran-turismo-7-blanco-blanco/p/MLB2042976779",
     "loja": "Mercado Livre",
-    "notificado_em": "2026-12-18T21:13:19+00:00",
+    "notificado_em": "2026-12-19T01:36:25+00:00",
     "origem": "Mercado Livre",
     "titulo": "Playstation 5 Digital 825 Gb Astro Bot Gran Turismo 7 Blanco Blanco",
     "ultimo_preco_notificado": 2999.0
