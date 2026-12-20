@@ -99,7 +99,7 @@
     "ultimo_preco_notificado": 2997.0
   },
   "Mercado Livre:https://www.mercadolivre.com.br/consola-sony-playstation-5-ps5-slim-1tb-edicion-digital/up/MLBU6311538595": {
-    "abaixo_do_limite": true,
+    "abaixo_do_limite": false,
     "link": "https://www.mercadolivre.com.br/consola-sony-playstation-5-ps5-slim-1tb-edicion-digital/up/MLBU6311538595",
     "loja": "Mercado Livre",
     "notificado_em": "2026-12-16T17:36:00+00:00",
