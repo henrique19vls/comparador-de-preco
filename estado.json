@@ -125,6 +125,15 @@
     "titulo": "Consola Sony Playstation 5 Slim Digital Es Blanco Blanco",
     "ultimo_preco_notificado": 3174.0
   },
+  "Mercado Livre:https://www.mercadolivre.com.br/console-playstation-5-slim-digital-825-gb-gt7-e-astrobot-branco/p/MLB2042976779": {
+    "abaixo_do_limite": true,
+    "link": "https://www.mercadolivre.com.br/console-playstation-5-slim-digital-825-gb-gt7-e-astrobot-branco/p/MLB2042976779",
+    "loja": "Mercado Livre",
+    "notificado_em": "2026-12-22T22:36:45+00:00",
+    "origem": "Mercado Livre",
+    "titulo": "Playstation 5 Digital 825 Gb Astro Bot Gran Turismo 7 Blanco Blanco",
+    "ultimo_preco_notificado": 2983.0
+  },
   "Mercado Livre:https://www.mercadolivre.com.br/console-ps5-1-tb-astro-bot-e-gran-turismo-7-branco-branco/up/MLBU6386520322": {
     "abaixo_do_limite": true,
     "link": "https://www.mercadolivre.com.br/console-ps5-1-tb-astro-bot-e-gran-turismo-7-branco-branco/up/MLBU6386520322",
@@ -135,7 +144,7 @@
     "ultimo_preco_notificado": 3087.0
   },
   "Mercado Livre:https://www.mercadolivre.com.br/playstation-5-digital-825-gb-astro-bot-gran-turismo-7-blanco-blanco/p/MLB2042976779": {
-    "abaixo_do_limite": true,
+    "abaixo_do_limite": false,
     "link": "https://www.mercadolivre.com.br/playstation-5-digital-825-gb-astro-bot-gran-turismo-7-blanco-blanco/p/MLB2042976779",
     "loja": "Mercado Livre",
     "notificado_em": "2026-12-22T00:36:19+00:00",
