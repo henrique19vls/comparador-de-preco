@@ -99,7 +99,7 @@
     "ultimo_preco_notificado": 2997.0
   },
   "Mercado Livre:https://www.mercadolivre.com.br/consola-playstation-5-sony-slim-standard-1tb-blanco/p/MLB2097243618": {
-    "abaixo_do_limite": true,
+    "abaixo_do_limite": false,
     "link": "https://www.mercadolivre.com.br/consola-playstation-5-sony-slim-standard-1tb-blanco/p/MLB2097243618",
     "loja": "Mercado Livre",
     "notificado_em": "2026-12-27T23:06:33+00:00",
@@ -169,6 +169,24 @@
     "origem": "Mercado Livre",
     "titulo": "Consola Playstation 5 Slim Digital 825 Gb (nuevo Con Caja Blanco",
     "ultimo_preco_notificado": 2983.0
+  },
+  "Mercado Livre:https://www.mercadolivre.com.br/ps5-console-1-tb-astro-bot-and-gran-turismo-7-white-white/p/MLB2131613941": {
+    "abaixo_do_limite": true,
+    "link": "https://www.mercadolivre.com.br/ps5-console-1-tb-astro-bot-and-gran-turismo-7-white-white/p/MLB2131613941",
+    "loja": "Mercado Livre",
+    "notificado_em": "2026-12-28T19:06:30+00:00",
+    "origem": "Mercado Livre",
+    "titulo": "Console Ps5 Com Leitor De 1 Tb, Inclui Astrobot E Gran Turismo Branco",
+    "ultimo_preco_notificado": 3947.0
+  },
+  "Mercado Livre:https://www.mercadolivre.com.br/ps5-slim-digital-console-825-gb-with-astrobot-and-gran-white/p/MLB2140412862": {
+    "abaixo_do_limite": true,
+    "link": "https://www.mercadolivre.com.br/ps5-slim-digital-console-825-gb-with-astrobot-and-gran-white/p/MLB2140412862",
+    "loja": "Mercado Livre",
+    "notificado_em": "2026-12-28T19:06:30+00:00",
+    "origem": "Mercado Livre",
+    "titulo": "Console Ps5 Slim Digital 825 Gb Astrobot Gran Turismo 7 Branco",
+    "ultimo_preco_notificado": 3246.0
   },
   "Mercado Livre:https://www.mercadolivre.com.br/renewed-playstation5-console-slim/p/MLB2058551457": {
     "abaixo_do_limite": true,
