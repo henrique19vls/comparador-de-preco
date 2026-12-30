@@ -152,6 +152,15 @@
     "titulo": "Console Ps5 1 Tb: Astro Bot E Gran Turismo 7 Branco Branco Branco",
     "ultimo_preco_notificado": 2843.0
   },
+  "Mercado Livre:https://www.mercadolivre.com.br/console-ps5-1-tb-astro-bot-e-gran-turismo-7-branco-branco/p/MLB2042976779": {
+    "abaixo_do_limite": true,
+    "link": "https://www.mercadolivre.com.br/console-ps5-1-tb-astro-bot-e-gran-turismo-7-branco-branco/p/MLB2042976779",
+    "loja": "Mercado Livre",
+    "notificado_em": "2026-12-30T15:43:02+00:00",
+    "origem": "Mercado Livre",
+    "titulo": "Console Ps5 1 Tb: Astro Bot E Gran Turismo 7 Branco Branco",
+    "ultimo_preco_notificado": 2825.0
+  },
   "Mercado Livre:https://www.mercadolivre.com.br/console-ps5-1-tb-astro-bot-e-gran-turismo-7-branco-branco/up/MLBU6386520322": {
     "abaixo_do_limite": false,
     "link": "https://www.mercadolivre.com.br/console-ps5-1-tb-astro-bot-e-gran-turismo-7-branco-branco/up/MLBU6386520322",
@@ -198,13 +207,22 @@
     "ultimo_preco_notificado": 3933.0
   },
   "Mercado Livre:https://www.mercadolivre.com.br/ps5-slim-digital-console-825-gb-with-astrobot-and-gran-white/p/MLB2140412862": {
-    "abaixo_do_limite": true,
+    "abaixo_do_limite": false,
     "link": "https://www.mercadolivre.com.br/ps5-slim-digital-console-825-gb-with-astrobot-and-gran-white/p/MLB2140412862",
     "loja": "Mercado Livre",
     "notificado_em": "2026-12-29T21:06:33+00:00",
     "origem": "Mercado Livre",
     "titulo": "Ps5 Slim Digital Console 825 Gb With Astrobot And Gran White",
     "ultimo_preco_notificado": 3246.0
+  },
+  "Mercado Livre:https://www.mercadolivre.com.br/ps5-slim-digital-console-825-gta-6-im-a-gamer-white/p/MLB2128424543": {
+    "abaixo_do_limite": true,
+    "link": "https://www.mercadolivre.com.br/ps5-slim-digital-console-825-gta-6-im-a-gamer-white/p/MLB2128424543",
+    "loja": "Mercado Livre",
+    "notificado_em": "2026-12-30T15:43:02+00:00",
+    "origem": "Mercado Livre",
+    "titulo": "Ps5 Slim Digital Console 825 + Gta 6 I'm A Gamer White",
+    "ultimo_preco_notificado": 3506.0
   },
   "Mercado Livre:https://www.mercadolivre.com.br/renewed-playstation5-console-slim/p/MLB2058551457": {
     "abaixo_do_limite": true,
@@ -219,10 +237,10 @@
     "abaixo_do_limite": true,
     "link": "https://www.mercadolivre.com.br/sony-playstation-5-slim-digital-1tb-bundle-com-2-jogos-digitais-cfi-2015/up/MLBU6496806173",
     "loja": "Mercado Livre",
-    "notificado_em": "2026-12-29T21:06:33+00:00",
+    "notificado_em": "2026-12-30T15:43:02+00:00",
     "origem": "Mercado Livre",
     "titulo": "Sony Playstation 5 Slim Digital 1tb Bundle Com 2 Jogos Digitais Cfi-2015",
-    "ultimo_preco_notificado": 3015.0
+    "ultimo_preco_notificado": 3010.0
   },
   "Zoom:12565392": {
     "abaixo_do_limite": true,
