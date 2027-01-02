@@ -99,7 +99,7 @@
     "ultimo_preco_notificado": 2997.0
   },
   "Amazon:B0HYPG31DW": {
-    "abaixo_do_limite": true,
+    "abaixo_do_limite": false,
     "link": "https://www.amazon.com.br/dp/B0HYPG31DW",
     "loja": "Amazon",
     "notificado_em": "2027-01-02T01:08:15+00:00",
@@ -108,7 +108,7 @@
     "ultimo_preco_notificado": 3597.0
   },
   "Amazon:B0HYQ8895F": {
-    "abaixo_do_limite": true,
+    "abaixo_do_limite": false,
     "link": "https://www.amazon.com.br/dp/B0HYQ8895F",
     "loja": "Amazon",
     "notificado_em": "2027-01-02T00:37:46+00:00",
@@ -117,7 +117,7 @@
     "ultimo_preco_notificado": 3897.0
   },
   "Amazon:B0HYQR63RZ": {
-    "abaixo_do_limite": true,
+    "abaixo_do_limite": false,
     "link": "https://www.amazon.com.br/dp/B0HYQR63RZ",
     "loja": "Amazon",
     "notificado_em": "2027-01-02T00:37:40+00:00",
