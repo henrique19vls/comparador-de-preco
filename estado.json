@@ -102,7 +102,7 @@
     "abaixo_do_limite": true,
     "link": "https://www.amazon.com.br/dp/B0HYPG31DW",
     "loja": "Amazon",
-    "notificado_em": "2027-01-01T23:37:04+00:00",
+    "notificado_em": "2027-01-02T00:06:58+00:00",
     "origem": "Amazon",
     "titulo": "PS5 Slim Digital 825GB Branco",
     "ultimo_preco_notificado": 3597.0
@@ -111,7 +111,7 @@
     "abaixo_do_limite": true,
     "link": "https://www.amazon.com.br/dp/B0HYQ8895F",
     "loja": "Amazon",
-    "notificado_em": "2027-01-01T23:37:07+00:00",
+    "notificado_em": "2027-01-02T00:07:01+00:00",
     "origem": "Amazon",
     "titulo": "PS5 Slim 1TB com Leitor de Disco",
     "ultimo_preco_notificado": 3897.0
@@ -120,7 +120,7 @@
     "abaixo_do_limite": true,
     "link": "https://www.amazon.com.br/dp/B0HYQR63RZ",
     "loja": "Amazon",
-    "notificado_em": "2027-01-01T23:37:01+00:00",
+    "notificado_em": "2027-01-02T00:06:55+00:00",
     "origem": "Amazon",
     "titulo": "PS5 Slim 1TB Branco",
     "ultimo_preco_notificado": 2997.0
@@ -180,7 +180,7 @@
     "ultimo_preco_notificado": 2843.0
   },
   "Mercado Livre:https://www.mercadolivre.com.br/console-ps5-1-tb-astro-bot-e-gran-turismo-7-branco-branco/p/MLB2042976779": {
-    "abaixo_do_limite": true,
+    "abaixo_do_limite": false,
     "link": "https://www.mercadolivre.com.br/console-ps5-1-tb-astro-bot-e-gran-turismo-7-branco-branco/p/MLB2042976779",
     "loja": "Mercado Livre",
     "notificado_em": "2026-12-31T02:38:57+00:00",
@@ -234,13 +234,13 @@
     "ultimo_preco_notificado": 3494.0
   },
   "Mercado Livre:https://www.mercadolivre.com.br/ps5-console-1-tb-astro-bot-and-gran-turismo-7-white-white/p/MLB2131613941": {
-    "abaixo_do_limite": false,
+    "abaixo_do_limite": true,
     "link": "https://www.mercadolivre.com.br/ps5-console-1-tb-astro-bot-and-gran-turismo-7-white-white/p/MLB2131613941",
     "loja": "Mercado Livre",
-    "notificado_em": "2026-12-29T21:06:34+00:00",
+    "notificado_em": "2027-01-02T00:06:51+00:00",
     "origem": "Mercado Livre",
     "titulo": "Ps5 Console 1 Tb: Astro Bot And Gran Turismo 7 White White",
-    "ultimo_preco_notificado": 3933.0
+    "ultimo_preco_notificado": 2830.0
   },
   "Mercado Livre:https://www.mercadolivre.com.br/ps5-slim-digital-console-825-gb-with-astrobot-and-gran-white/p/MLB2140412862": {
     "abaixo_do_limite": false,
@@ -264,10 +264,10 @@
     "abaixo_do_limite": true,
     "link": "https://www.mercadolivre.com.br/renewed-playstation5-console-slim/p/MLB2058551457",
     "loja": "Mercado Livre",
-    "notificado_em": "2026-12-24T13:36:40+00:00",
+    "notificado_em": "2027-01-02T00:06:56+00:00",
     "origem": "Mercado Livre",
-    "titulo": "Console Ps5 Com Leitor De 1 Tb + Gta 6 Eu Sou Gamer Branco",
-    "ultimo_preco_notificado": 3572.0
+    "titulo": "Renewed Playstation®5 Console (slim)",
+    "ultimo_preco_notificado": 3141.0
   },
   "Mercado Livre:https://www.mercadolivre.com.br/sony-playstation-5-disco-ps5-slim-fortnite-cobalt-star-blanco/p/MLB2097243618": {
     "abaixo_do_limite": true,
